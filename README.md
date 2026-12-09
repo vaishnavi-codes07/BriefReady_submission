@@ -30,7 +30,6 @@ BriefReady/
     └── schema.sql
 Installation
 1. Clone the repository
-git clone <YOUR_REPOSITORY_URL>
 cd BriefReady
 2. Set up the backend
 cd backend
