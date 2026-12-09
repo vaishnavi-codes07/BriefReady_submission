@@ -50,3 +50,6 @@ Security
 Keep API keys and private credentials in backend environment variables. Never commit .env files or expose secret keys in frontend code.
 License
 Add a license file if you intend to distribute this project as open source.
+
+Contributor: 1)Aditi Kiran Jori 
+2)Vaishanavi Dhonnar 
