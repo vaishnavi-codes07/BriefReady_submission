@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick questions — BriefReady</title><meta name="robots" content="noindex"><link rel="icon" href="img/briefready.svg">
+<link rel="stylesheet" href="css/styles.css"></head>
+<body><main class="ws" style="max-width:640px">
+<h2 id="h">Loading…</h2><p class="muted" id="sub"></p>
+<div id="qs"></div><button class="btn" id="send" hidden>Send answers</button><p id="msg" class="err" role="status"></p>
+</main>
+<script>
+const id=new URLSearchParams(location.search).get('id');const qs=document.getElementById('qs'),msg=document.getElementById('msg');let data;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+(async()=>{try{const r=await fetch('/api/link?id='+encodeURIComponent(id));data=await r.json();if(!r.ok)throw new Error(data.error);
+ h.textContent=data.title;sub.textContent='Please answer what you can. Short replies are fine.';
+ data.questions.forEach((q,i)=>{const d=el('div','qa'),l=el('label','',`${i+1}. ${q}`);l.htmlFor='q'+i;const ta=el('textarea');ta.id='q'+i;ta.rows=2;ta.value=data.answers[i]||'';d.append(l,ta);qs.append(d)});send.hidden=false}
+catch(e){h.textContent='This link is not available';msg.textContent=e.message||'It may have expired.'}})();
+send.onclick=async()=>{send.disabled=true;const answers=[...qs.querySelectorAll('textarea')].map(t=>t.value);
+ const r=await fetch('/api/link',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,answers})});
+ if(r.ok){h.textContent='Thank you!';sub.textContent='Your answers were sent. You can close this page.';qs.hidden=true;send.hidden=true;msg.textContent=''}else{msg.textContent='Could not send. Try again.';send.disabled=false}};
+</script></body></html>
