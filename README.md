@@ -1,55 +1,39 @@
-BriefReady
-BriefReady is an AI-powered web application that helps freelancers and development teams turn unclear client requests into clear, organized project briefs.
-Features
-User signup, login, and password reset
-Dashboard for managing projects
-AI-powered client requirement analysis
-Separate confirmed, unclear, and missing requirements
-Project risk identification
-Questions to ask clients
-Save project analyses
-Tech Stack
-Frontend: React, TypeScript, Vite, Tailwind CSS
-Backend: Node.js, Express, TypeScript
-Authentication & Database: Supabase
-AI: OpenAI API (optional)
-Project Structure
-BriefReady/
-├── frontend/
-│   └── src/
-│       ├── auth/
-│       ├── components/
-│       ├── lib/
-│       └── pages/
-├── backend/
-│   └── src/
-│       ├── middleware/
-│       ├── routes/
-│       └── services/
-└── supabase/
-    └── schema.sql
-Installation
-1. Clone the repository
-cd BriefReady
-2. Set up the backend
-cd backend
-npm install
-Create a .env file using .env.example and add your Supabase settings. Add an AI API key to enable live AI analysis.
-Start the backend:
-npm run dev
-3. Set up the frontend
-Open another terminal:
-cd frontend
-npm install
-Create a .env file using .env.example and add your Supabase project URL and anon key.
-Start the frontend:
-npm run dev
-Database Setup
-Run supabase/schema.sql in the Supabase SQL Editor to create the projects table and its access policies.
-Security
-Keep API keys and private credentials in backend environment variables. Never commit .env files or expose secret keys in frontend code.
-License
-Add a license file if you intend to distribute this project as open source.
+# BriefReady
 
-Contributor: 1)Aditi Kiran Jori 
-2)Vaishanavi Dhonnar 
+Vague requests. Clear briefs. Built for freelancers (English + Hindi).
+
+## Features
+- **Brief analysis**: Confirmed / Unclear / Missing, quote-backed, ranked questions
+- **Shareable client link**: mobile-friendly Q&A page; answers sync back into the brief (stored 7 days, then deleted)
+- **Plan & limits**: phased milestones plus an explicit "Not included" list
+- **Scope check**: compares a new client message to the brief and flags extra work
+- Export brief as Markdown
+
+## Structure
+```
+public/            static frontend (index.html, client.html, css/, js/, img/)
+netlify/functions/ backend: ai.js (Anthropic calls), link.js (client links, Netlify Blobs)
+netlify.toml       build + headers
+```
+
+## Run locally
+```bash
+npm install
+cp .env.example .env     # add ANTHROPIC_API_KEY
+npx netlify dev          # http://localhost:8888
+```
+
+## Deploy
+1. Push to GitHub.
+2. Netlify: **Add new site → Import from Git**. Publish dir `public`, functions `netlify/functions` (already in netlify.toml).
+3. **Site settings → Environment variables**: add `ANTHROPIC_API_KEY`.
+4. Deploy. The API key stays on the server and is never sent to the browser.
+
+## Privacy
+Emails and phone numbers are masked before AI analysis (client and server). Briefs are never stored. Only client question links and their answers are stored, for 7 days.
+
+## Before going public
+Add rate limiting (e.g. Netlify rate-limit rules) so the AI endpoint can't be abused.
+
+## License
+MIT
